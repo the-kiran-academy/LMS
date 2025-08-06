@@ -1,0 +1,66 @@
+Code components for Security:
+
+
+* Add Required Dependancies:
+
+1. pom.xml
+		<dependency>
+		   <groupId>org.springframework.boot</groupId>
+		   <artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>io.jsonwebtoken</groupId>
+			<artifactId>jjwt</artifactId>
+			<version>0.9.1</version>
+		</dependency>
+		
+		<dependency>
+			<groupId>mysql</groupId>
+			<artifactId>mysql-connector-java</artifactId>
+			<version>8.0.33</version>
+		</dependency>
+
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa</artifactId>
+		</dependency>
+	
+		
+2. com.dsa360.api.utility
+		JwtUtil.java
+
+
+3. com.dsa360.api.service
+		SystemUserService (loadUserByUserId)
+		
+4. com.dsa360.api.serviceimpl
+		SystemUserServiceImpl.java  (loadUserByUserId )
+		
+5.com.dsa360.api.security
+		CustomUserDetail.java
+		CustomUserDetailService.java
+		
+6.com.dsa360.api.entity 
+		RoleEntity.java
+		SystemUserEntity.java
+		
+7.com.dsa360.api.dao
+			SystemUserDao.java
+		
+8.com.dsa360.api.daoimpl
+		SystemUserDaoImpl.java
+		
+9. com.dsa360.api.controller
+		AuthController.java  (login)
+		
+10. com.dsa360.api.constants
+		JwtConstant.java
+		
+11. com.dsa360.api.config
+		JwtAuthenticationFilter.java
+		SecurityConfig.java
+		
+		
+		
