@@ -2,11 +2,36 @@ package com.lms.api.service.impl;
 
 import java.util.List;
 
+import javax.validation.Valid;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.lms.api.dao.AdminDao;
 import com.lms.api.dtos.LoanTypeDto;
+import com.lms.api.dtos.RoleDto;
 import com.lms.api.dtos.UserDto;
 import com.lms.api.service.AdminService;
 
+@Service
 public class AdminServiceImpl implements AdminService {
+
+	@Autowired
+	private AdminDao adminDao;
+	
+	@Override
+	public UserDto addRole(@Valid RoleDto roleDto) {
+		
+		
+		adminDao.addRole(roleDto);
+		return null;
+	}
+
+	@Override
+	public UserDto register(UserDto userDto) {
+		
+		return null;
+	}
 
 	@Override
 	public String deleteUser(Long userId) {
@@ -55,5 +80,7 @@ public class AdminServiceImpl implements AdminService {
 		// TODO Auto-generated method stub
 		return null;
 	}
+
+	
 
 }

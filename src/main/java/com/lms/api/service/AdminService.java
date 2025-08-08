@@ -2,10 +2,16 @@ package com.lms.api.service;
 
 import java.util.List;
 
+import javax.validation.Valid;
+
 import com.lms.api.dtos.LoanTypeDto;
+import com.lms.api.dtos.RoleDto;
 import com.lms.api.dtos.UserDto;
 
 public interface AdminService {
+	
+	public UserDto addRole(@Valid RoleDto roleDto);
+	public UserDto register(UserDto userDto);
 
 	public String deleteUser(Long userId);
 
@@ -19,5 +25,7 @@ public interface AdminService {
 	public LoanTypeDto addLoanType(LoanTypeDto loanTypeDto);
 	public List<LoanTypeDto> viewAllLoanTypes();
     public LoanTypeDto updateLoanType(LoanTypeDto loanTypeDto);
-    
-    }
+
+	
+}
+	

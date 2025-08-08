@@ -37,7 +37,6 @@ public class CustomUserDetailService implements UserDetailsService {
 
 		catch (Exception e) {
 			e.printStackTrace();
-			throw new ResourceNotFoundException("Invalid User Name !!");
 		}
 
 		return user;

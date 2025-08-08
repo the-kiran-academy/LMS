@@ -4,6 +4,8 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import javax.servlet.http.HttpServletRequest;
@@ -15,6 +17,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.InternalAuthenticationServiceException;
+import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -30,21 +33,20 @@ import com.lms.api.constants.General;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-	@ResponseStatus(code = HttpStatus.BAD_REQUEST)
 	@ExceptionHandler(MethodArgumentNotValidException.class)
-	public LinkedHashMap<String, Object> handleMethodArgumentNotValidException(MethodArgumentNotValidException ex,
-			HttpServletRequest request) {
-		LinkedHashMap<String, Object> map = new LinkedHashMap<String, Object>();
+	public Map<String, String> methodArgumentNotValidException(MethodArgumentNotValidException ex) {
 
-		var sdf = new SimpleDateFormat(General.DATE_FORMAT.getValue());
-		String formattedTime = sdf.format(new Date());
+		Map<String, String> errorMap = new LinkedHashMap<>();
 
-		map.put("Time", formattedTime);
-		map.put("path", request.getRequestURI());
-		ex.getFieldErrors().forEach(error -> {
-			map.put(error.getField(), error.getDefaultMessage());
-		});
-		return map;
+		List<FieldError> fieldErrors = ex.getFieldErrors();
+
+		for (FieldError fieldError : fieldErrors) {
+
+			errorMap.put(fieldError.getField(), fieldError.getDefaultMessage());
+
+		}
+
+		return errorMap;
 	}
 
 	@ResponseStatus(code = HttpStatus.INTERNAL_SERVER_ERROR)
@@ -76,17 +78,6 @@ public class GlobalExceptionHandler {
 
 	}
 
-	@ExceptionHandler(InvalidCredentialsException.class)
-	@ResponseStatus(code = HttpStatus.UNAUTHORIZED)
-	public ResponseEntity<ExceptionRespone> invalidCredientials(InvalidCredentialsException ex,
-			HttpServletRequest request) {
-
-		var sdf = new SimpleDateFormat(General.DATE_FORMAT.getValue());
-		String formattedTime = sdf.format(new Date());
-		var exceptionRespone = new ExceptionRespone(ex.getMessage(), request.getRequestURI(), formattedTime);
-		return new ResponseEntity<>(exceptionRespone, HttpStatus.UNAUTHORIZED);
-	}
-	
 	@ExceptionHandler(InternalAuthenticationServiceException.class)
 	@ResponseStatus(code = HttpStatus.UNAUTHORIZED)
 	public ResponseEntity<ExceptionRespone> invalidUsername(InternalAuthenticationServiceException ex,
@@ -172,10 +163,11 @@ public class GlobalExceptionHandler {
 		var exceptionRespone = new ExceptionRespone(ex.getMessage(), request.getRequestURI(), formattedTime);
 		return new ResponseEntity<>(exceptionRespone, HttpStatus.UNAUTHORIZED);
 	}
-	
+
 	@ExceptionHandler(IllegalStateException.class)
 	@ResponseStatus(code = HttpStatus.INTERNAL_SERVER_ERROR)
-	public ResponseEntity<ExceptionRespone> illegalStateException(IllegalStateException ex, HttpServletRequest request) {
+	public ResponseEntity<ExceptionRespone> illegalStateException(IllegalStateException ex,
+			HttpServletRequest request) {
 
 		var sdf = new SimpleDateFormat(General.DATE_FORMAT.getValue());
 		String formattedTime = sdf.format(new Date());

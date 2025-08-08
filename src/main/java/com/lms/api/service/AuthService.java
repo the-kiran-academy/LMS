@@ -5,8 +5,7 @@ import com.lms.api.dtos.UserDto;
 
 public interface AuthService {
 
-	public LoginResponseDto login(String username, String password);
-	public String register(UserDto userDto);
+	
 	
 
 		
