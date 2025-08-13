@@ -1,0 +1,19 @@
+# Application properties for Spring Boot application
+
+spring:
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: dsa360api@gmail.com
+    password: tgeq rdlf ekap zncn # not your normal password
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+        debug: true
+    default-encoding: UTF-8
+app:
+  mail: dsa360api@gmail.com

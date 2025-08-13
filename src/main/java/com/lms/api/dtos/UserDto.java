@@ -37,7 +37,7 @@ public class UserDto {
 	@NotNull(message = "Role is required")
 	private List<RoleDto> role;
 
-	@Pattern(regexp = "Active|Inactive", message = "Status must be one of the following: Active or Inactive")
+	@Pattern(regexp = "ACTIVE|INACTIVE", message = "Status must be one of the following: Active or Inactive")
 	private String status;
 
 }

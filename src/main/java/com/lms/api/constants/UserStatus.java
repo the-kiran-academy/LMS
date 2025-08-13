@@ -1,9 +1,9 @@
 package com.lms.api.constants;
 
 public enum UserStatus {
-	ACTIVE("Active"), 
-	INACTIVE("Inactive"),
-	SUSPENDED("Suspended");
+	ACTIVE("ACTIVE"), 
+	INACTIVE("INACTIVE"),
+	SUSPENDED("SUSPENDED");
 
 	private final String status;
 

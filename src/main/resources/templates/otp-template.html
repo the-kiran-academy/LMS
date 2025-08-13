@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Your OTP Code</title>
+<style>
+body {
+	font-family: Arial, sans-serif;
+	background: #f6f6f6;
+	margin: 0;
+	padding: 0;
+}
+
+.container {
+	max-width: 400px;
+	margin: 40px auto;
+	background: #fff;
+	border-radius: 8px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+	padding: 32px 24px;
+}
+
+h2 {
+	color: #333;
+	margin-bottom: 16px;
+	text-align: center;
+}
+
+p {
+	color: #555;
+	font-size: 16px;
+	margin-bottom: 24px;
+	text-align: center;
+}
+
+.otp-boxes {
+	display: flex;
+	justify-content: center;
+	gap: 16px;
+	margin-bottom: 24px;
+}
+
+.otp-digit {
+	width: 35px;
+	height: 48px;
+	background: #f0f4f8;
+	border: 2px solid #0078d4;
+	border-radius: 8px;
+	font-size: 28px;
+	color: #0078d4;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: bold;
+	letter-spacing: 2px;
+	margin-right: 12px;
+	padding-left: 17px;
+}
+
+.footer {
+	text-align: center;
+	color: #888;
+	font-size: 13px;
+	margin-top: 16px;
+}
+</style>
+</head>
+<body>
+	<div class="container">
+		<h2>Your One-Time Password (OTP)</h2>
+		<p>
+			Please use the following OTP to verify your account. <br> This
+			code is valid for the next 10 minutes.
+		</p>
+
+		<div class="otp-boxes">
+			<div class="otp-digit" th:each="digit : ${otpDigits}"
+				th:text="${digit}"></div>
+		</div>
+
+		<p>
+			If you did not request this, please ignore this email.<br> Thank
+			you for using our service!
+		</p>
+		<div class="footer">&copy; 2025 Your Company Name</div>
+	</div>
+</body>
+</html>

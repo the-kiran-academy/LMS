@@ -4,13 +4,18 @@ import java.util.List;
 
 import javax.validation.Valid;
 
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.lms.api.dao.AdminDao;
 import com.lms.api.dtos.LoanTypeDto;
 import com.lms.api.dtos.RoleDto;
 import com.lms.api.dtos.UserDto;
+import com.lms.api.entity.RolesEntity;
+import com.lms.api.entity.UserEntity;
+import com.lms.api.mail.MailService;
 import com.lms.api.service.AdminService;
 
 @Service
@@ -18,19 +23,44 @@ public class AdminServiceImpl implements AdminService {
 
 	@Autowired
 	private AdminDao adminDao;
+
+	@Autowired
+	private ModelMapper mapper;
 	
+	@Autowired
+	private MailService mailService;
+	
+	@Autowired
+	private PasswordEncoder passwordEncoder;
+
 	@Override
-	public UserDto addRole(@Valid RoleDto roleDto) {
-		
-		
-		adminDao.addRole(roleDto);
-		return null;
+	public RoleDto addRole(@Valid RoleDto roleDto) {
+
+		RolesEntity roleEntity = mapper.map(roleDto, RolesEntity.class);
+
+		adminDao.addRole(roleEntity);
+		return roleDto;
 	}
 
 	@Override
-	public UserDto register(UserDto userDto) {
+	public UserDto register(UserDto userDto)  {
 		
-		return null;
+		// Bcrypt Password
+		String endocedPassword = passwordEncoder.encode(userDto.getPassword());
+        userDto.setPassword(endocedPassword);
+        
+		// Convert UserDto to UserEntity
+		UserEntity userEntity = mapper.map(userDto, UserEntity.class);
+		adminDao.register(userEntity);
+		
+		// mail sending
+		mailService.sendText(userDto.getEmail(), "Registration Successfully Completed !",
+				"Dear " + userDto.getName() + ",\n\n"
+						+ "Your registration is successful. Welcome to our Loan Management System!\n\n"
+						+ "Best regards,\nLoan Management System Team");
+		
+		
+		return userDto;
 	}
 
 	@Override
@@ -80,7 +110,5 @@ public class AdminServiceImpl implements AdminService {
 		// TODO Auto-generated method stub
 		return null;
 	}
-
-	
 
 }

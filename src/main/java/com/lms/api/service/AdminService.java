@@ -10,7 +10,7 @@ import com.lms.api.dtos.UserDto;
 
 public interface AdminService {
 	
-	public UserDto addRole(@Valid RoleDto roleDto);
+	public RoleDto addRole(@Valid RoleDto roleDto);
 	public UserDto register(UserDto userDto);
 
 	public String deleteUser(Long userId);
